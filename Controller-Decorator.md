@@ -36,6 +36,6 @@ The example above shows the use of ResponseStatus. When requesting to a controll
 # response code 202
 ``` 
 ***
-# Examples
+### Examples
 For more examples on how to use Controllers, please refer to the following [link](https://github.com/mandarineorg/mandarinets/wiki/HTTP-Handlers#examples)
 
