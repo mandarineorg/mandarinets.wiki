@@ -9,6 +9,20 @@ If a component has dependencies in its constructor, they will be resolved by the
 Manual Injection is available.
 
 ***
+### Concepts
+- DI Container
+    - The Dependency Injection Container handles the registration of all injectable objects across the application. The DI Container will be requested by the DI Factory and DI Container Resolver.
+- DI Factory
+    - The Dependency Injection Factory handles the objects located inside the constructor of a component. the DI Factory will inject the proper values without human interaction in the process of initialization.
+- DI Container Resolver
+    - The Dependency Injection Container Resolver handles all the manual injections.
+***
+
+### Consider
+
+Dependencies are added to the DI Container & injected **at compile time**. This behavior cannot be changed.
+***
+
 
 For our example purposes, we will consider Service1, Service2, Service3 as our Injectables
 
