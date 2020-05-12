@@ -8,6 +8,8 @@
 - [Inject Decorator](#inject-decorator)
 - [Example](#example)
 
+***
+
 # Dependency Injection
 Dependency Injection (DI), is an important design pattern. Mandarine has its own DI framework built-in, which is used to increase efficiency, readability, and modularity.
 
@@ -76,5 +78,3 @@ class Service3 {
 Explanation: Service1 has the @Service() annotation which will make Service1 available for future injections. Service2 has a constructor where Service1 is _requested_ but _**never initialized**_ . Finally, Service3 has a manual injection on the class property _service2_ . The _DI Factory_ along with the _DI Container Resolver_ will read and initialize all the dependencies in order to make them available for use.  
 
 The use cases of this may vary, one common use is to use Injectable objects in a HTTP Controller.
-
-
