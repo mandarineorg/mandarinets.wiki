@@ -1,5 +1,46 @@
+# Dependency Injection
 Dependency Injection (DI), is an important design pattern. Mandarine has its own DI framework built-in, which is used to increase efficiency, readability, and modularity.
 
-Dependencies are objects that a specific class may need to perform its function. Instead of programmatically initialize the needed objects, DI allows classes to ask for dependencies from external sources.
+Dependencies are objects that a specific class may need to perform its function. Instead of programmatically initialize the needed objects, DI allows classes to ask for dependencies from external sources. These dependencies are also known as _Injectables_
 
-In Mandarine, the DI framework can only inject _Mandarine Components_ (See more)
+In Mandarine, the DI framework can only inject _Mandarine Components_ [(See more)](https://github.com/mandarineorg/mandarinets/wiki/Components)
+
+If a component has dependencies in its constructor, they will be resolved by the DI Factory.  
+Manual Injection is available.
+
+***
+
+For our example purposes, we will consider Service1, Service2, Service3 as our Injectables
+
+```
+@Service()
+class Service1 {
+    public fooNumber: number = 123;
+}
+
+@Service()
+class Service2 {
+    constructor(private readonly service1: Service1) {
+    }
+
+    public getFooNumber(): string {
+        return `Your foo number is ${this.service1.fooNumber}`;
+    }
+}
+
+@Service()
+class Service3 {
+    
+    @Injectable()
+    private readonly service2: Service2;
+
+    public helloWorld(): string {
+        return this.service2.getFooNumber();
+    }
+}
+```
+Explanation: Service1 has the @Service() annotation which will make Service1 available for future injections. Service2 has a constructor where Service1 is _requested_ but _**never initialized**_ . Finally, Service3 has a manual injection on the class property _service2_ . The _DI Factory_ along with the _DI Container Resolver_ will read and initialize all the dependencies in order to make them available for use.  
+
+The use cases of this may vary, one common use is to use Injectable objects in a HTTP Controller.
+
+
