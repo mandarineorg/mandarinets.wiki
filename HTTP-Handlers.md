@@ -20,10 +20,14 @@ Note that only Controllers can handle HTTP requests as the _Mandarine MVC Starte
     - ``` Target: Method parameter ```
     - It will bring the value of the desired query parameter. This value comes from the URL a client has requested.
         - **Name** is ignored by default. If name is ignored, the query param key will be the argument's key. If you desire to have an argument's key different from the query param key, you can specify a **name** for this decorator.
-- ``` @Request() ```
+- ``` @ServerRequest() ```
     - ``` Target: Method parameter ```
     - It will bring the all the information available from the request made by a client. 
         - Request injects a **Deno** native object known as ServerRequest [(Click here to see more)](https://doc.deno.land/https/deno.land/std@v1.0.0-rc1/http/server.ts#ServerRequest)
+- ``` @Request() ```
+    - ``` Target: Method parameter ```
+    - It will bring the all the information available from the request made by a client. 
+        - Request injects a **Deno** native object known as Request [(Click here to see more)](https://doc.deno.land/https/deno.land/x/oak/request.ts#Request)
 - ``` @Response() ```
     - ``` Target: Method parameter ```
     - It will bring the value from the response given by the server.
@@ -34,7 +38,8 @@ Note that only Controllers can handle HTTP requests as the _Mandarine MVC Starte
 - ``` @RequestBody() ```
     - ``` Target: Method parameter ```
     - It will bring the value from request's body.
-        - RequestBody injects the equivalent to: _request.body_ . Its type is unknown by default but you can define one for it in your method's arguments.
+        - RequestBody injects the equivalent to: _request.body()_ . Its type is unknown by default but you can define one for it in your method's arguments.
+        - Mandarine will try to parse it when the content type of the body is **application/x-www-form-urlencoded** or **application/json** . If the content type is not one of those, the whole request body will be inject it instead.
 
 **Note:** The HTTP Annotations are part of the mandarine DI built-in framework. While it is true only components can be injected at a mandarine framework level, the DI framework serves as a helper for the described annotations, this design makes them efficient & flexible. [(Click here to see more)](https://github.com/mandarineorg/mandarinets/wiki/Dependency-Injection)
 ***
