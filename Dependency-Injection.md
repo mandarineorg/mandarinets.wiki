@@ -21,8 +21,18 @@ Manual Injection is available.
 ### Consider
 
 Dependencies are added to the DI Container & injected **at compile time**. This behavior cannot be changed.
+
+***
+### Inject Decorator
+The Inject decorator handles the manual injection of an object. It is part of the Mandarine DI Framework.  
+Syntax: ``` @Inject(injectableObject?: any) ```  
+
+Note that this decorator has an optional parameter (**injectableObject**) but this one **should only be used** on arguments of HTTP handlers.
+
+
 ***
 
+### Example
 
 For our example purposes, we will consider Service1, Service2, Service3 as our Injectables
 
@@ -45,7 +55,7 @@ class Service2 {
 @Service()
 class Service3 {
     
-    @Injectable()
+    @Inject()
     private readonly service2: Service2;
 
     public helloWorld(): string {
