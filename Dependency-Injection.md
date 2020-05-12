@@ -22,8 +22,8 @@ If a component has dependencies in its constructor, they will be resolved by the
 Manual Injection is available.
 
 ***
-### DI & HTTP Handlers
-As it is described above, only mandarine components can be injected. Although, the mandarine DI built-in framework serves as a helper and interpreter for certain decorators such as @RouteParam, @QueryParam, @Request, and other HTTP Decorators.
+### DI & HTTP Handlers 
+As it is described above, only mandarine components can be injected. Although, the mandarine DI built-in framework serves as a helper and interpreter for certain decorators such as @RouteParam, @QueryParam, @Request, and other HTTP Decorators [(See more here)](https://github.com/mandarineorg/mandarinets/wiki/HTTP-Handlers).
 ***
 ### Concepts
 - DI Container
@@ -45,7 +45,7 @@ Dependencies are added to the DI Container & injected **at compile time**. This 
 
 The Inject decorator handles the manual injection of an object. It is part of the Mandarine DI Framework.  
 
-Note that this decorator has an optional parameter (**injectableObject**) but this one **should only be used** on arguments of HTTP handlers. If _injectableObject_ is used in regular parameters, injection request will not be read nor executed.
+Note that this decorator has an optional parameter (**injectableObject**) but this one **should only be used** on arguments of HTTP handlers [(See more here)](https://github.com/mandarineorg/mandarinets/wiki/HTTP-Handlers). If _injectableObject_ is used in regular parameters, injection request will not be read nor executed.
 
 
 ***
