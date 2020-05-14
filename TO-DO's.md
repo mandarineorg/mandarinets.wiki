@@ -1,0 +1,31 @@
+# To-Do's
+Here is a list of what is being worked on, and features that are ready to use.
+- [ ] Mandarine CLI
+
+- Routing decorators
+    - [X] POST, GET, DELETE, PUT, OPTIONS, PATCH .
+- Components
+    - [X] Component, Service, Configuration, Controller
+- Controller Component
+    - [X] Controller base route.
+- Dependency Injection
+    - [X] Dependency Injection Container
+    - [X] Dependency Injection for constructor
+    - [X] Dependency Injection for fields
+    - [X] Dependency Injection for non-mandarine components
+    - [X] Injectable decorator
+- Sessions
+    - [ ] Session crypto signature
+    - [X] SessionStore interface
+        - [X] SessionStore default implementation
+        - [ ] Default Implementation of SessionStore that uses MongoDB
+    - Session Middleware
+        - [X] Session injection in request
+        - [X] Session creation if it does not exist (along with cookie creation)
+- Middleware
+    - [ ] Customizable Middleware
+        - [ ] OnPreRequest
+        - [ ] OnPostRequest
+- Properties
+    - [X] Value decorator to inject values from properties
+    - [ ] Custom property declaration on class for value decorator to read
