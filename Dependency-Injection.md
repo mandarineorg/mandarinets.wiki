@@ -133,4 +133,5 @@ export class MainConfig {
 }
 ```
 Explanation: In our configuration component, we have declared _ManualInjectionService_ which returns an object **that is not** a mandarine valid component. Injectable handles the transition from non-valid component to valid by creating a component context inside the _DI Container_. When Service1 manually uses @Inject for a type known as ManualInjectionService, the DI container will get the pre-initialized component. When _Service1.getResult()_ is invoked, it will return `hello Robert`.  
+**Note** The method on which the decorator @Injectable will be placed **must have** the same name of the object's type that will be injected.  
 **Note** Manual components as well as any other component can be injected in the constructor of a class.
