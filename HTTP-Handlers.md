@@ -31,6 +31,9 @@ Note that only Controllers can handle HTTP requests as the _Mandarine MVC Starte
 - ``` @Response() ```
     - ``` Target: Method parameter ```
     - It will bring the value from the response given by the server.
+- ``` @Session() ```
+    - ``` Target: Method parameter ```
+    - It will bring the current session object in the request.
 - ``` @Cookie() ```
     - ``` Target: Method parameter ```
     - It will bring all the cookies available at the time of the response.
