@@ -96,7 +96,7 @@ Explanation: Service1 has the @Service() annotation which will make Service1 ava
 
 The use cases of this may vary, one common use is to use Injectable objects in a HTTP Controller.
 #### Injectable
-This example will cover how to use Injectable (Manual components)
+This example will cover how to use Injectable [(Manual Components)](https://github.com/mandarineorg/mandarinets/wiki/Manual-Components)
 
 ```
 export class ManualInjectionService {
