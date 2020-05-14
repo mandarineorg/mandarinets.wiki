@@ -34,3 +34,47 @@ The session container handles the initialization of the session system [(See int
 ***
 
 ### Defining my own _SessionContainer_
+Please read the documentation of Manual Components before continuing. [Read here](https://github.com/mandarineorg/mandarinets/wiki/Manual-Components).  
+To define your own session container you will need to create a manual component inside a configuration component. 
+The method of your manual component **must be called** "_getSessionContainer_". Refer to the following example for a deeper explanation.  
+```
+@Configuration()
+export class ConfigClass {
+
+    @Injectable()
+    public getSessionContainer() {
+        return {
+            rolling: true,
+            store: new MySessionStoreImpl()
+        };
+    }
+
+}
+```
+**Note** that all the values from your [SessionContainer object](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/security-core/sessions/sessionInterfaces.ts#SessionContainer) that are ignored, will be set to their default values.
+***
+### Using Sessions.
+In the following example, we will be looking at how to use sessions in a controller.
+```
+@Controller()
+class TestController {
+
+    @GET('/session-counter')
+    public helloWorld(@Session() session: any): string {
+        if(session.times == undefined) session.times = 0;
+        else session.times = session.times + 1;
+
+        return `Times = ${session.times}`;
+    }
+
+}
+
+new MandarineMVC().run();
+```
+In the shown example, we adding +1 to _session.times_, the result of this is the following
+```
+# request#1 http://localhost:4444/session-counter =====> Times = 0
+# request#2 http://localhost:4444/session-counter =====> Times = 1
+# request#3 http://localhost:4444/session-counter =====> Times = 2
+# request#4 http://localhost:4444/session-counter =====> Times = 3
+```
