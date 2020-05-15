@@ -1,8 +1,8 @@
 # Middleware
 The concept of Middleware allows you to define specific behaviors before & after a request. Think of it as HTTP interceptors.  
 Middleware can have different use cases, the most common use cases are verifications.
-In Mandarine, a middleware is considered a mandarine component which means, it is part of the DI Container [(See more)](https://github.com/mandarineorg/mandarinets/wiki/Dependency-Injection#concepts) & it allows injections and flexibility as well as any other type of component.  
-As well as the controller component [(See more here)](https://github.com/mandarineorg/mandarinets/wiki/Components#component-types), Middleware components have an special behavior which is base on the implementation of _MiddlewareTarget_.  
+In Mandarine, a middleware is considered a mandarine component, which means, it is part of the DI Container [(See more)](https://github.com/mandarineorg/mandarinets/wiki/Dependency-Injection#concepts) & it allows injections and flexibility as well as any other type of component.  
+As well as the controller component [(See more here)](https://github.com/mandarineorg/mandarinets/wiki/Components#component-types), Middleware components have a special behavior which is based on the implementation of _MiddlewareTarget_.  
 Middleware **must** extend the interface [MiddlewareTarget (See more here)](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/main-core/components/middleware-component/middlewareTarget.ts)
 ***
 ### How do they work under the hood?
