@@ -7,12 +7,12 @@ Every time your web applications receives a request, Mandarine will verify if th
 
 #### Where are sessions stored?
 Sessions are stored in a session container. By default, Mandarine has a session container that stores all the sessions in Memory **(not meant for production)**.  
-You can create your own implementation of the session storage container by creating a class that **implements** [SessionStore (Click here to see more)](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/security-core/sessions/sessionInterfaces.ts)  
+You can create your own implementation of the session storage container by creating a class that **implements** [SessionStore (Click here to see more)](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/security-core/mandarine-security.ns.ts#MandarineSecurity.Sessions.SessionStore)  
 By creating your own implementation of **_SessionStore_**, you will be able to override where the sessions are stored, this means, you will be able to define the behavior you would like.  
 If you would like to see the default implementation of **_SessionStore_**, please refer to [this file](https://raw.githubusercontent.com/mandarineorg/mandarinets/master/main-core/mandarine-native/sessions/mandarineDefaultSessionStore.ts).
 ***
 ### Session Container
-The session container handles the initialization of the session system [(See interface)](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/security-core/sessions/sessionInterfaces.ts#SessionContainer).
+The session container handles the initialization of the session system [(See interface)](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/security-core/mandarine-security.ns.ts#MandarineSecurity.Sessions.SessionContainer).
 - `cookie`
     - `cookie.path` Specifies the value for the path of the session cookie. By default, this is set to `'/'`
     - `cookie.httpOnly` Specifies whether the cookie will be visible in the javascript. By default, this is set to `false`
@@ -30,7 +30,7 @@ The session container handles the initialization of the session system [(See int
     - Forces the session to be saved in the session store when it is new and it has not been initialized.
         - A session is new & uninitialized when it has not been modified after its creation.
 - `store`
-    - Defines the Session Store object. This will be used to process all the sessions. It is an implementation of [SessionStore](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/security-core/sessions/sessionInterfaces.ts#SessionStore) as described above.
+    - Defines the Session Store object. This will be used to process all the sessions. It is an implementation of [SessionStore](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/security-core/mandarine-security.ns.ts#MandarineSecurity.Sessions.SessionStore) as described above.
 ***
 
 ### Defining my own _SessionContainer_
@@ -51,7 +51,7 @@ export class ConfigClass {
 
 }
 ```
-**Note** that all the values from your [SessionContainer object](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/security-core/sessions/sessionInterfaces.ts#SessionContainer) that are ignored, will be set to their default values.
+**Note** that all the values from your [SessionContainer object](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/security-core/mandarine-security.ns.ts#MandarineSecurity.Sessions.SessionContainer) that are ignored, will be set to their default values.
 ***
 ### Using Sessions.
 In the following example, we will be looking at how to use sessions in a controller.
