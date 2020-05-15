@@ -6,9 +6,11 @@ When a component is declared, it is added to the DI container in order for it to
 
 ***
 ### Component Types
-At the moment, there are 5 types of components:
+At the moment, there are 6 types of components:
 - Controller [(See more)](https://github.com/mandarineorg/mandarinets/wiki/Controller-Decorator)
     - HTTP requests are handled in this type of component. It is the **only** type of component that can handle the creation of web services & it is the only type of component that **cannot** be injected.
+- Middleware [(See more)](https://github.com/mandarineorg/mandarinets/wiki/Custom-Middleware)
+    - Middleware can handle the behaviors before & after a HTTP request is made to an endpoint.
 - Component
     - It is used to declare a new dependent object and it is added to the DI container. They can be injected and they can contain dependencies in its constructor or properties. If the component has dependencies, they will be resolved the DI Factory.
 - Service , Configuration
