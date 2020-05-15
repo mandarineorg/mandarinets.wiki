@@ -20,15 +20,15 @@ Note that only Controllers can handle HTTP requests as the _Mandarine MVC Starte
     - ``` Target: Method parameter ```
     - It will bring the value of the desired query parameter. This value comes from the URL a client has requested.
         - **Name** is ignored by default. If name is ignored, the query param key will be the argument's key. If you desire to have an argument's key different from the query param key, you can specify a **name** for this decorator.
-- ``` @ServerRequest() ```
+- ``` @ServerRequestParam() ```
     - ``` Target: Method parameter ```
     - It will bring the all the information available from the request made by a client. 
         - Request injects a **Deno** native object known as ServerRequest [(Click here to see more)](https://doc.deno.land/https/deno.land/std@v1.0.0-rc1/http/server.ts#ServerRequest)
-- ``` @Request() ```
+- ``` @RequestParam() ```
     - ``` Target: Method parameter ```
     - It will bring the all the information available from the request made by a client. 
         - Request injects a **Deno** native object known as Request [(Click here to see more)](https://doc.deno.land/https/deno.land/x/oak/request.ts#Request)
-- ``` @Response() ```
+- ``` @ResponseParam() ```
     - ``` Target: Method parameter ```
     - It will bring the value from the response given by the server.
 - ``` @Session() ```
