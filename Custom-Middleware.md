@@ -14,6 +14,9 @@ When a HTTP request is made, Mandarine will get all the middleware that were reg
 - `onPostRequest` will be executed after all the pre-request middleware related to the route have been called & the endpoint's method has been executed.  
 **Note** `onPreRequest` **must** always return a boolean value, undefined or null values will result in fatal errors.
 ***
+### Recommendation
+The more middleware you add, the more calls Mandarine has to make every time there is an HTTP Request. Please avoid using unnecessary middleware. Adding many middleware could result in performance issues.
+***
 ### Order of execution
 At the moment, Mandarine does not have a way to recognize the order of execution for Middleware components. This means, Middleware will be loaded & executed randomly.
 ***
