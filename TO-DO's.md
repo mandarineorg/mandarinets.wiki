@@ -29,3 +29,7 @@ Here is a list of what is being worked on, and features that are ready to use.
 - Properties
     - [X] Value decorator to inject values from properties
     - [ ] Custom property declaration on class for value decorator to read
+- ORM
+    - [ ] Built-in ORM
+    - [ ] Customizable adaptability
+    - [ ] Repository layer
