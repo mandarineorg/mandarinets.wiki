@@ -28,6 +28,8 @@ If your application has multiple component classes that have the same name, it i
 ### Syntax
 - Controller [(See more)](https://github.com/mandarineorg/mandarinets/wiki/Dependency-Injection#concepts)
     - `@Controller(baseRoute?: string, name?: string)`
+- Middleware [(See more)](https://github.com/mandarineorg/mandarinets/wiki/Custom-Middleware)
+    - `@Middleware(regexRoute: RegExp, name?: string)`
 - Component
     - `@Component(name?: string)`
 - Service
