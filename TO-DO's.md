@@ -23,9 +23,9 @@ Here is a list of what is being worked on, and features that are ready to use.
         - [X] Session injection in request
         - [X] Session creation if it does not exist (along with cookie creation)
 - Middleware
-    - [ ] Customizable Middleware
-        - [ ] OnPreRequest
-        - [ ] OnPostRequest
+    - [X] Customizable Middleware
+        - [X] OnPreRequest
+        - [X] OnPostRequest
 - Properties
     - [X] Value decorator to inject values from properties
     - [ ] Custom property declaration on class for value decorator to read
