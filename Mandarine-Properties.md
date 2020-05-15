@@ -16,7 +16,7 @@ Mandarine has a configuration (or properties) file that allow the developer to a
 ```
 *** 
 ### Customization
-If mandarine's default property file is not enough for your requirements, you can use your own properties. In order to use your own properties, your property's type **must** extend to _MandarineProperties_ which means you can _add_ values and _override_ values but you **cannot** change the structure of the default properties.  
+If mandarine's default property file is not enough for your requirements, you can use your own properties. In order to use your own properties, your property's type **must** extend to _Mandarine.Properties_ [(See here)](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/main-core/Mandarine.ns.ts#Mandarine.Global.ApplicationContext.MandarineCore.Defaults.Properties) which means you can _add_ values and _override_ values but you **cannot** change the structure of the default properties.  
 After having your own properties, you can pass them in the constructor of _MandarineMVC_
 ```
 export interface MyConfiguration extends MandarineProperties {
