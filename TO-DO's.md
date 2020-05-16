@@ -32,4 +32,5 @@ Here is a list of what is being worked on, and features that are ready to use.
 - ORM
     - [ ] Built-in ORM
     - [ ] Customizable adaptability
+        - [ ] Dialect interface
     - [ ] Repository layer
