@@ -34,7 +34,7 @@ Note that only Controllers can handle HTTP requests as the _Mandarine MVC Starte
 - ``` @Session() ```
     - ``` Target: Method parameter ```
     - It will bring the current session object in the request.
-- ``` @Cookie() ```
+- ``` @CookieParam() ```
     - ``` Target: Method parameter ```
     - It will bring all the cookies available at the time of the response.
         - Cookie injects a **Deno** native object known as Cookies [(Click here to see more)](https://doc.deno.land/https/deno.land/std@v1.0.0-rc1/http/cookie.ts#Cookies)
