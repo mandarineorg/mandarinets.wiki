@@ -43,8 +43,12 @@ single-file.ts
 ```
 import { TestController } from "./folder1/file1.ts";
 import { TestController2 } from "./folder2/file2.ts";
-TestController;
-TestController2;
+
+// Declare your components inside the arrays
+const Controllers = [TestController, TestController2];
+const Services = [];
+const Middleware = [];
+const Configuration = [];
 
 new MandarineMVC().run();
 ```
@@ -53,4 +57,4 @@ deno run --config tsconfig.json --allow-net single-file.ts
 ```
 
 As shown in the example, you need to manually include all your files related to your web-application in a single file and then compile that single file. 
-**Note** that this applies to every single component of your mandarine web-application. If you have services, middleware, controllers, configurations, and others, this process needs to be done.
+**Note** that this applies to every single component of your mandarine web-application. As shown above, services, middleware, and configuration components need also to be included.
