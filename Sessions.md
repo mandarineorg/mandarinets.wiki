@@ -18,6 +18,9 @@ The session container handles the initialization of the session system [(See int
     - `cookie.httpOnly` Specifies whether the cookie will be visible in the javascript. By default, this is set to `false`
     - `cookie.secure` Specifies if the session cookie is secure.
     - `cookie.maxAge` Forces the cookie to expire in the specified amount of time.
+- `keys`
+    - Specifies an array of keys to sign the cookies related to the sessions.
+    - At least one value must be entered. If `keys` contains multiple values, only the first element will be used to sign, while all the elements will be used to verify the signature.
 - `sessionPrefix`
     - Specifies the prefix of the session name for the session cookie. By default, this is set to `mandarine-session`
 - `genId`
