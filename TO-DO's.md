@@ -15,7 +15,7 @@ Here is a list of what is being worked on, and features that are ready to use.
     - [X] Dependency Injection for non-mandarine components
     - [X] Injectable decorator
 - Sessions
-    - [ ] Session crypto signature
+    - [X] Session crypto signature
     - [X] SessionStore interface
         - [X] SessionStore default implementation
         - [ ] Default Implementation of SessionStore that uses MongoDB
