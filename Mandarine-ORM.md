@@ -48,12 +48,22 @@ Columns are declared using the decorator _@Column_
             precision?: number, // Default = 8
             scale?: number // Default 2
        })
+
+# Target: Class field
 ```
 - Configuration
     - `name`: Name of the column
     - `type`: The reference of a SQL type given by a mandarine internal enum [(See enum here)](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/orm-core/sql/types.ts). **Note** that if your current dialect does not recognize the indicated value, then the value will be set to character varying
+         - If the type of the variable is: numeric, string, boolean. Mandarine will automatically read & detect its type
     - `unique`: Specifies whether the column will have an unique constraint
     - `nullable`: Specifies whether the column can be null
     - `length`: Specifies the length of the column (used in certain cases, such as when the column's type is character varying/varchar)
     - `precision`: Specifies the precision of a numeric character (used in certain cases, such as when the type is decimal)
     - `scale`: Specifies the scale of the numeric character (used in certain cases, such as when the type is decimal)
+
+### Creating Repositories
+As other components, a decorator is used to declare it.  
+``` @Repository() ```  
+``` Target: abstract class```
+***
+### Examples
