@@ -30,7 +30,8 @@ Here is a list of what is being worked on, and features that are ready to use.
     - [X] Value decorator to inject values from properties
     - [ ] Custom property declaration on class for value decorator to read
 - ORM
-    - [ ] Built-in ORM
-    - [ ] Customizable adaptability
-        - [ ] Dialect interface
-    - [ ] Repository layer
+    - [X] Built-in ORM
+    - [X] Customizable adaptability
+        - [X] Dialect interface
+    - [X] Repository layer
+    - [X] MQL: Mandarine Query Language
