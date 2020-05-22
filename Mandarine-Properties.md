@@ -6,38 +6,33 @@ Mandarine has a configuration (or properties) file that allow the developer to a
 ### Main Structure
 ```
 {
-    mandarine: {
-        server: {
-            host?: string,
-            port: number
-        }
-    }
+        [prop: string]: any,
+        mandarine: {
+            server: {
+                host?: string,
+                port: number,
+                responseType?: MandarineMVC.MediaTypes
+            } & any,
+            dataSource?: {
+                dialect: Mandarine.ORM.Dialect.Dialects,
+                data: {
+                    host: string,
+                    port?: number,
+                    username: string,
+                    password: string,
+                    database: string,
+                    poolSize?: number
+                } & any
+            } & any
+        } & any
 }
 ```
 *** 
 ### Customization
 If mandarine's default property file is not enough for your requirements, you can use your own properties. In order to use your own properties, your property's type **must** extend to _Mandarine.Properties_ [(See here)](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/main-core/Mandarine.ns.ts#Mandarine.Global.ApplicationContext.MandarineCore.Defaults.Properties) which means you can _add_ values and _override_ values but you **cannot** change the structure of the default properties.  
-After having your own properties, you can pass them in the constructor of _MandarineMVC_
+After having your own properties, you can use a method _MandarineCore.setConfiguration_
 ```
-export interface MyConfiguration extends MandarineProperties {
-    apiTokens: {
-        productionToken: string;
-        testingToken?: string;
-    }
-};
-
-export const myConfiguration: MyConfiguration = {
-    mandarine: {
-        server: {
-            port: 4444
-        }
-    },
-    apiTokens: {
-        productionToken: "MyProductionToken"
-    }
-}
-
-let mandarineMvc: MandarineMVC = new MandarineMVC(myConfiguration);
+await MandarineCore.setConfiguration('./config.json');
 ```
 ***
 ### The @Value annotation
