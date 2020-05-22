@@ -115,9 +115,17 @@ class Users {
     @Column()
     public country: string;
 
+    constructor(firstname?: string, lastname?: string, country?: string) {
+        this.firstname = firstname;
+        this.lastname = lastname;
+        this.country = country;
+    }
+
 }
 ```
 Here we are declaring an entity that will have Users as name, it has 4 columns: id, firstname, lastname, country. The column _id_ has been annotated with ID, and GeneratedValue, meaning _id_ will be a primary key and its strategy is SEQUENCE/Auto-increment.  
+**Note** that if your model has a constructor, **ALL** its parameters must be optional
+
 
 ***testFile.ts*** Part #2
 ```
@@ -133,4 +141,77 @@ abstract class usersRepository extends MandarineRepository<Users> {
     public countByCountry(country: string) {}
     public existsByLastname(lastname: string) {}
 }
+```
+Here we are declaring our repository by extending it to MandarineRepository and by using its specified decorator.
+**Note** that your repository must always have a `super` call in its constructor, specifying your model (Not initialized, just the reference to the class) as the value.
+```
+constructor() {
+     super(MyModel);
+}
+```
+
+***testFile.ts*** Part 3
+```
+@Controller()
+export class MyController {
+
+    @Inject()
+    private repository: usersRepository;
+
+    @GET('/add-people')
+    public async handleAddPeople() {
+        let user1 = new Users("Andres", "Pirela", "United States");
+        let user2 = new Users("Anastasia", "Skymonov", "Russia");
+        let user3 = new Users("Bill", "Gates", "United States");
+
+        await this.repository.save(user1);
+        await this.repository.save(user2);
+        await this.repository.save(user3);
+
+        return true;
+    }
+
+    @GET('/get-people-from-united-states')
+    public async handleGetPeopleFromUnitedStates() {
+        return await this.repository.findByCountry("United States");
+    }
+
+    @GET('/count-all')
+    public async handleCountAll() {
+        return await this.repository.countAll();
+    }
+
+    @GET('/count-russia')
+    public async handleCountRussia() {
+        return await this.repository.countByCountry("Russia");
+    }
+
+    @GET('/find-anastasia')
+    public async handleFindAnastasia() {
+        return await this.repository.findByFirstnameAndCountry("Anastasia", "Russia");
+    }
+
+    @GET('/exists-by-last-name')
+    public async existsByLastname() {
+        return await this.repository.existsByLastname("Gates");
+    }
+}
+await MandarineCore.setConfiguration('./config.json');
+new MandarineMVC().run();
+```
+As shown before, we can see that we have a couple of endpoints to interact with our repository. The results are the following
+```
+# request http://127.0.0.1:4444/get-people-from-united-states ====> [{"id":1,"firstname":"Andres","lastname":"Pirela","country":"United States"},{"id":3,"firstname":"Bill","lastname":"Gates","country":"United States"}]
+```
+```
+# request http://127.0.0.1:4444/count-all ===> 3
+```
+```
+# request http://127.0.0.1:4444/count-russia ===> 1
+```
+```
+# request http://127.0.0.1:4444/find-anastasia ===> [{"id":2,"firstname":"Anastasia","lastname":"Skymonov","country":"Russia"}]
+```
+```
+# request http://127.0.0.1:4444/exists-by-last-name ===> true
 ```
