@@ -237,7 +237,7 @@ export class MyController {
         return await this.repository.myCustomQuery("United States");
     }
 }
-await MandarineCore.setConfiguration('./config.json');
+MandarineCore.setConfiguration('./config.json');
 new MandarineMVC().run();
 ```
 As shown before, we can see that we have a couple of endpoints to interact with our repository. The results are the following
