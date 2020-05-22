@@ -8,6 +8,7 @@
 - [MQL](#mql)
     - [MQL Operators](#operators)
     - [MQL Definers](#definers)
+    - [Custom Query](#custom-query)
 - [Usage](#usage)
     - [Creating Models](#creating-models)
     - [Creating Repositories](#creating-repositories)
@@ -41,6 +42,13 @@ As of _May 22, 2020_, mandarine query language only supports the operators **and
 
 ### Definers
 As of _May 22, 2020_, mandarine query language only supports the definers **findAll, findBy, existsBy, countAll, countBy, save, deleteAll, deleteBy**. More definers could and will be added if needs for this are shown
+
+### Custom Query
+MQL allows you to have custom queries by using the annotation @CustomQuery on top of your repository's methods
+```@CustomQuery(query: string, secure?: boolean)```
+- `query`: Query to execute
+- `secure`: whether the query has secured parameters such as **$1**, **$2**, ...
+    - Default: True
 ***
 ### Mandarine Data Source
 As of _May 22, 2020_, mandarine only supports one _native_ data source from your configuration's file. The ability to use two or more data sources in the same application is not expected anytime. You **can** create your own services & processor for database operations by using mandarine components.
@@ -158,6 +166,9 @@ abstract class usersRepository extends MandarineRepository<Users> {
     public findByFirstnameAndCountry(firstname: string, country: string) {}
     public countByCountry(country: string) {}
     public existsByLastname(lastname: string) {}
+
+    @CustomQuery("SELECT * FROM public.users WHERE country = $1 AND firstname = 'Andres'")
+    public myCustomQuery(country: string) {}
 }
 ```
 Here we are declaring our repository by extending it to MandarineRepository and by using its specified decorator.
@@ -213,6 +224,11 @@ export class MyController {
     public async existsByLastname() {
         return await this.repository.existsByLastname("Gates");
     }
+
+    @GET('/custom-query')
+    public async customQueryHandler() {
+        return await this.repository.myCustomQuery("United States");
+    }
 }
 await MandarineCore.setConfiguration('./config.json');
 new MandarineMVC().run();
@@ -232,6 +248,9 @@ As shown before, we can see that we have a couple of endpoints to interact with 
 ```
 ```
 # request http://127.0.0.1:4444/exists-by-last-name ===> true
+```
+```
+# request http://127.0.0.1:4444/custom-query ===> [{"id":1,"firstname":"Andres","lastname":"Pirela","country":"United States"}]
 ```
 ***
 ### Final Notes
