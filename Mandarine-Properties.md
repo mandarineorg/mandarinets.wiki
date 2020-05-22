@@ -32,9 +32,8 @@ Mandarine has a configuration (or properties) file that allow the developer to a
 If mandarine's default property file is not enough for your requirements, you can use your own properties. In order to use your own properties, your property's type **must** extend to _Mandarine.Properties_ [(See here)](https://doc.deno.land/https/raw.githubusercontent.com/mandarineorg/mandarinets/master/main-core/Mandarine.ns.ts#Mandarine.Global.ApplicationContext.MandarineCore.Defaults.Properties) which means you can _add_ values and _override_ values but you **cannot** change the structure of the default properties.  
 After having your own properties, you can use a method _MandarineCore.setConfiguration_
 ```
-await MandarineCore.setConfiguration('./config.json');
+MandarineCore.setConfiguration('./config.json');
 ```
-**Note** that if the keyword **await** is not used, fundamental initializations will fail
 ***
 ### The @Value annotation
 The @Value annotation allows you to bring & inject values from your properties.  
