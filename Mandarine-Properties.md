@@ -34,6 +34,7 @@ After having your own properties, you can use a method _MandarineCore.setConfigu
 ```
 await MandarineCore.setConfiguration('./config.json');
 ```
+**Note** that if the keyword **await** is not used, fundamental initializations will fail
 ***
 ### The @Value annotation
 The @Value annotation allows you to bring & inject values from your properties.  
