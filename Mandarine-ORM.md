@@ -9,6 +9,7 @@
     - [MQL Operators](#operators)
     - [MQL Definers](#definers)
     - [Custom Query](#custom-query)
+    - [Naming a MQL method](#naming-a-mql-method)
 - [Usage](#usage)
     - [Creating Models](#creating-models)
     - [Creating Repositories](#creating-repositories)
@@ -45,6 +46,12 @@ As of _May 22, 2020_, mandarine query language only supports the definers **find
 
 ### Custom Query
 MQL allows you to have custom queries by using the annotation @CustomQuery on top of your repository's methods
+
+### Naming a MQL method
+- We do not recommend putting underscores for the name of your columns or other characters that may not be as readable.
+- We do recommend using camel case for your columns' names.
+- The name of your columns **must match** in the name of your repository's method & the parameters of it.
+    - If this is not done properly, your query will fail when being executed.
 ```@CustomQuery(query: string, secure?: boolean)```
 - `query`: Query to execute
 - `secure`: whether the query has secured parameters such as **$1**, **$2**, ...
