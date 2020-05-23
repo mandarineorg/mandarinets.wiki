@@ -1,7 +1,7 @@
 # Contents
 - [Mandarine ORM](#mandarine-orm)
 - [Basic Concepts](#concepts)
-    - MQL (Mandarine Query Lenguage)
+    - MQL (Mandarine Query Lenguage) [(Click here)](https://github.com/mandarineorg/mandarinets/wiki/Mandarine-Query-Language-(MQL))
     - Models
     - Repositores
     - Proxy methods
@@ -23,7 +23,7 @@ An ORM is a system to manipulate data from a database programatically. There are
 ***
 ### Concepts
 - Mandarine Query Language (MQL)
-    - Mandarine Query Language or MQL allows you to write database queries by using your method's name in your repository.
+    - Mandarine Query Language or MQL [(See here)](https://github.com/mandarineorg/mandarinets/wiki/Mandarine-Query-Language-(MQL)) allows you to write database queries by using your method's name in your repository.
     - ```public findByAirline(airline: string)``` will be equal to ```SELECT * FROM table WHERE airline = $1```
     - Mandarine will use a proxy that will resolve all the methods found in your repository, this way you do not have to worry about writing any logic whatsoever.
 - Models
