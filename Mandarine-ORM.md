@@ -46,16 +46,16 @@ As of _May 22, 2020_, mandarine query language only supports the definers **find
 
 ### Custom Query
 MQL allows you to have custom queries by using the annotation @CustomQuery on top of your repository's methods
+```@CustomQuery(query: string, secure?: boolean)```
+- `query`: Query to execute
+- `secure`: whether the query has secured parameters such as **$1**, **$2**, ...
+    - Default: True
 
 ### Naming a MQL method
 - We do not recommend putting underscores for the name of your columns or other characters that may not be as readable.
 - We do recommend using camel case for your columns' names.
 - The name of your columns **must match** in the name of your repository's method & the parameters of it.
     - If this is not done properly, your query will fail when being executed.
-```@CustomQuery(query: string, secure?: boolean)```
-- `query`: Query to execute
-- `secure`: whether the query has secured parameters such as **$1**, **$2**, ...
-    - Default: True
 ***
 ### Mandarine Data Source
 As of _May 22, 2020_, mandarine only supports one _native_ data source from your configuration's file. The ability to use two or more data sources in the same application is not expected anytime. You **can** create your own services & processor for database operations by using mandarine components.
