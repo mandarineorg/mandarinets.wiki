@@ -11,7 +11,7 @@ At the time Mandarine only supports template rendering for:
 **Note** Mandarine sets EJS as its default view engine
 ***
 ### Templates folder
-Mandarine sets "./static/resources/templates" as the default value for the location of the templates. This can be translated to the _current directory where our application is running_ **+** /static/resources/templates
+Mandarine sets "./resources/templates" as the default value for the location of the templates. This can be translated to the _current directory where our application is running_ **+** /resources/templates
 ***
 ### Configuration
 You can configure and set a new default view engine as well as a new templates folder by adding to your _configuration.json_ the property _templateEngine_ [(See more information here)](https://github.com/mandarineorg/mandarinets/wiki/Mandarine-Properties#main-structure)  
