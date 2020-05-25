@@ -13,6 +13,10 @@ Mandarine has a configuration (or properties) file that allow the developer to a
                 port: number,
                 responseType?: MandarineMVC.MediaTypes
             } & any,
+            templateEngine: {
+                engine: Mandarine.MandarineMVC.TemplateEngine.Engines,
+                path: string
+            } & any,
             dataSource?: {
                 dialect: Mandarine.ORM.Dialect.Dialects,
                 data: {
@@ -25,7 +29,7 @@ Mandarine has a configuration (or properties) file that allow the developer to a
                 } & any
             } & any
         } & any
-}
+    }
 ```
 *** 
 ### Customization
