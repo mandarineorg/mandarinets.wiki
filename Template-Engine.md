@@ -1,5 +1,5 @@
 # Template Engine
-Mandarine allows you to render templates in your web application in order to provide more functionality. Templates are usually a type of HTML file with complex functionality, these files are rendered by an engine and displayed on the browser as valid & clean HTML content.  
+Mandarine allows you to render templates in your web application in order to provide more functionality. Templates are usually a type of HTML file with code from the back-end involved, these files are rendered by an engine and displayed on the browser as valid & clean HTML content.  
 Mandarine has adapted a [third-party view engine](https://github.com/gjuoun/view-engine) in order to work _natively_ with templates in your Mandarine Application.
 
 ***
