@@ -51,7 +51,7 @@ Mandarine provides a modeler for your template's data. The @Model decorator is p
 When using _ViewModel_ for your data modeler, your HTTP handler must return it.
 ***
 ### Examples
-File **./static/resources/templates/mytemplate.html**:
+File **./resources/templates/mytemplate.html**:
 ```
 <h2>Hello <%= data.name %> <%= data.lastname %></h2>
 <small>Your current address is: <%= data.address.city %>, <%= data.address.state %>, <%= data.address.country %>. </small>
