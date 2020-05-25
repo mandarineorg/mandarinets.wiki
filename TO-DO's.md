@@ -35,3 +35,9 @@ Here is a list of what is being worked on, and features that are ready to use.
         - [X] Dialect interface
     - [X] Repository layer
     - [X] MQL: Mandarine Query Language
+- View Engine
+    - [X] Support for EJS templates
+    - [X] Support for Handlebar templates
+    - [X] Render decorator
+    - [X] Render decorator with standalone template instead of using a path
+    - [ ] Mandarine built-in templates 
