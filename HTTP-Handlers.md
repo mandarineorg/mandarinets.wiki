@@ -43,6 +43,9 @@ Note that only Controllers can handle HTTP requests as the _Mandarine MVC Starte
     - It will bring the value from request's body.
         - RequestBody injects the equivalent to: _request.body()_ . Its type is unknown by default but you can define one for it in your method's arguments.
         - Mandarine will try to parse it when the content type of the body is **application/x-www-form-urlencoded** or **application/json** . If the content type is not one of those, the whole request body will be inject it instead.
+- ```@Model() ```
+    - ```Target: Method parameter```
+    - it will inject Mandarine's template modeler [(See here for more information)](https://github.com/mandarineorg/mandarinets/wiki/Template-Engine#the-model-decorator)
 
 **Note:** The HTTP Annotations are part of the mandarine DI built-in framework. While it is true only components can be injected at a mandarine framework level, the DI framework serves as a helper for the described annotations, this design makes them efficient & flexible. [(Click here to see more)](https://github.com/mandarineorg/mandarinets/wiki/Dependency-Injection)
 ***
