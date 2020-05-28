@@ -2,3 +2,5 @@
 
 MandarineTS is a typescript framework for creating websites using the Model-View-Controller pattern (MVC). The use of typescript functionalities such as its decorators make this framework adaptable to many use cases and design patterns.  
 MandarineTS aims to provide an affordable and easy way to create typescript web-applications that run on **[Deno](https://deno.land/)**.
+
+Please visit our official documentation [here](https://mandarineframework.gitbook.io/mandarine-ts/) 
